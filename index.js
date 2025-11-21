@@ -9,10 +9,10 @@ const db = require('./database');
 const startTime = new Date();
 
 const AUTH_FOLDER = path.join(__dirname, "auth_info");
-const PREFIX = "!";
-const BOT_NAME = "PSYCHO BOT";
+const PREFIX = "*";
+const BOT_NAME = "PSYCHO BOT RAY";
 const BOT_TAG = `*${BOT_NAME}* 👨🏻‍💻`;
-const TARGET_NUMBER = "237696814391"; // Numéro cible
+const TARGET_NUMBER = "237693748601"; // Numéro cible
 
 let latestQR = null; // QR actuel
 
@@ -156,7 +156,7 @@ async function startBot() {
         const command = commands.get(commandName);
 
         try {
-            if (command.adminOnly && isGroup) {
+            if (command.adminOnly ) {
                 const groupMetadata = await sock.groupMetadata(remoteJid);
                 const senderIsAdmin = groupMetadata.participants.some(
                     p => p.id === senderId && (p.admin === 'admin' || p.admin === 'superadmin')
